@@ -3,6 +3,9 @@
     min-width: 600px;
     margin: 20px auto;
 }
+body{
+    background-image: url();
+}
 
 h3{
     text-align: center;
