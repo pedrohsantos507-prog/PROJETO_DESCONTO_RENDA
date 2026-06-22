@@ -68,7 +68,7 @@ body {
     color: white;
 }
 
-#form-pessoa button[type="reset"] {
+#form-pessoa button[type="button"] {
     background-color: #dc3545;
     color: white;
 }

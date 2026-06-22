@@ -6,6 +6,15 @@ const pessoas = []
 //PEGANDO ELEMENTOS DO DOM 
 const formPessoa = document.querySelector('#form-pessoa')
 const divPessoa = document.querySelector('#div-lista-pessoas')
+const btnLimpar = document.querySelector('#btn-limpar')
+
+//EVENTO DO BOTÃO LIMPAR
+ btnLimpar.addEventListener("click", () => {
+    formPessoa.reset()
+    pessoas.length = 0
+    divPessoa.innerHTML = ""
+})
+
 
 //CAPTURANDO O EVENTO DO SUBMIT DO FORMULARIO
 formPessoa.addEventListener('submit' , (evt)=>{
@@ -21,9 +30,8 @@ formPessoa.addEventListener('submit' , (evt)=>{
 
     addPessoa(pessoa)
 
-    //LIMPANDO O FORMULARIO
+    //LIMPANDO O FORMULARIO 
     formPessoa.reset()
-
 
 })
 
@@ -40,6 +48,9 @@ const addPessoa = (objPessoa) => {
 //FUNÇÃO LISTAR PESSOAS
 const listPessoa = () => {
     //PERCORRENDO O ARRAY COM A ESTRUTURA DE REPETIÇÃO foreach
+
+    divPessoa.innerHTML = ""
+
     pessoas.forEach((elem, i)=>{
         divPessoa.innerHTML += `<div class='item-pessoa'> ${i + 1} - ${elem.nome} ${elem.idade} R$ ${parseFloat(elem.renda).toFixed(2).replace('.',',')}  ${calculoDesconto(elem)} </div>`
     }) 
